@@ -1,0 +1,11 @@
+# Core dependencies (RSSM)
+torch>=2.0
+numpy>=1.23
+scipy>=1.9
+opencv-python>=4.6
+einops>=0.6
+timm>=0.9
+
+# Optional: only needed for the PhysMamba / RhythmMamba baseline re-implementations.
+# Requires a CUDA toolchain to build; RSSM itself does not need it.
+# mamba_ssm>=1.1
