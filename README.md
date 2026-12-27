@@ -14,7 +14,8 @@ All modules live in the repository root because they import each other directly.
 | --- | --- |
 | `config.py` | Hyper-parameters: sampling rate, window length, loss weights, subject splits, filter thresholds |
 | `rssm.py` | Model: face stem, temporal stem, complex SSM blocks, frequency readout |
-| `core/` | Parallel scan and the two stems, pure PyTorch |
+| `frame_stem.py`, `temporal_stem.py` | Spatial and temporal stems |
+| `parallel_scan.py` | Parallel scan for the complex state recurrence, pure PyTorch |
 | `data_loader.py` | Sliding windows, CHROM/POS input, HR labels from reference BVP, caching |
 | `utils.py` | Frequency-domain HR extraction, checkpoint helpers |
 | `face_tracker.py` | Haar cascade face detection with smoothing |
@@ -43,7 +44,7 @@ pip install -r requirements.txt
 ```
 
 `mamba_ssm` is only needed for the Mamba baselines. RSSM uses the pure-PyTorch
-scan in `core/` and does not require a compiled CUDA extension.
+scan in `parallel_scan.py` and does not require a compiled CUDA extension.
 
 Reference setting used for the reported numbers: PyTorch 2.x, one 12 GB GPU.
 Fine-tuning UBFC-RPPG + PURE for 40 epochs takes roughly 7 hours on that setup.
